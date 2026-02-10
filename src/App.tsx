@@ -1,26 +1,22 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Register from "./components/Register";
+import Login from "./components/Login";
+import ForgotPassword from "./components/ForgotPassword";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+type Page = "register" | "login" | "forgot";
+
+const App: React.FC = () => {
+  const [page, setPage] = useState<Page>(
+    localStorage.getItem("username") ? "login" : "register"
   );
-}
+
+  return (
+    <>
+      {page === "register" && <Register onRegister={() => setPage("login")} />}
+      {page === "login" && <Login onForgot={() => setPage("forgot")} />}
+      {page === "forgot" && <ForgotPassword onBack={() => setPage("login")} />}
+    </>
+  );
+};
 
 export default App;
